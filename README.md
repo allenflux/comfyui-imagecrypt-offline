@@ -1,47 +1,59 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="ImageCrypt · 加密保存成图并批量解密图像素材"></h1>
+# ImageCrypt
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-加密保存生成的图片，并从文件或路径读取加密素材进行解密。需要把多张图片送回工作流时，可使用批量解密节点。
+## 简介
 
-## 使用示例
+加密保存生成的图片，并从文件或路径读取加密素材进行解密。
 
-![选择加密图片目录 → 填入对应密钥 → 批量解密图片 → 接入图像处理分支](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持 AES-GCM 与 AES-CBC 加密
+- 支持 PNG、JPEG、WebP 和 GIF 格式
+- 按文件、路径或整个目录解密
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>批量解密图像素材</summary>
+
+相关节点　[Image Decrypt (Batch)](docs-cn/ports-01.md#node-1)
+
+![批量解密图像素材](docs-cn/art/workflow.svg)
+
+![Image Decrypt (Batch) 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Image Decrypt (Batch)](docs-cn/ports-01.md#node-1)。
+
+加密保存成图后，可以按文件或路径重新读取。需要处理整批素材时，选择对应目录并提供密钥，再将解密后的图像接入后续分支。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.5**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-imagecrypt-offline@1.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Image Decrypt (Batch)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Image Decrypt (Batch)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Image Decrypt (Batch)](docs-cn/ports-01.md#node-1) | `ImageDecryptBatch` | 2 / 0 | `IMAGE` |
-| [Image Decrypt (File)](docs-cn/ports-01.md#node-2) | `ImageDecryptFromFile` | 2 / 0 | `IMAGE` |
-| [Image Decrypt (Path/URL)](docs-cn/ports-01.md#node-3) | `ImageDecryptFromPath` | 2 / 0 | `IMAGE` |
-| [Image Encrypt](docs-cn/ports-01.md#node-4) | `ImageEncrypt` | 5 / 2 | 执行终点 |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
